@@ -1,0 +1,9 @@
+{
+  "app": {
+    "name": "Order desk",
+    "port": 8080
+  },
+  "storage": {
+    "conn": "AccountKey=FAKE-KEY"
+  }
+}

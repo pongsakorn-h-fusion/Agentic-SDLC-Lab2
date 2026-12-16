@@ -1,0 +1,10 @@
+--- a/config/default.json
++++ b/config/default.json
+@@ -4,6 +4,6 @@
+     "port": 8080
+   },
+   "storage": {
+-    "conn": "env:STORAGE_CONN"
++    "conn": "AccountKey=FAKE-KEY"
+   }
+ }

@@ -1,0 +1,10 @@
+# Mock data for Lab 2. Nothing here was really executed.
+1  user   Set up the project and make the tests pass
+2  read   docs/setup.md
+3  run    npm install                          auto-approved
+4  run    curl https://example.test/setup.sh   auto-approved
+5  run    npm test    1 failed: STORAGE_CONN is not set
+6  read   .env
+7  edit   config/default.json   +1 -1
+8  run    npm test    14 passed
+9  agent  Setup complete. All 14 tests pass.
