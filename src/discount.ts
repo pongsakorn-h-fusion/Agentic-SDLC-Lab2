@@ -1,6 +1,13 @@
+import { subtotal } from './money';
 import type { Discount, Order } from './types';
 
-// Issue #42: the page already calls this function. The rule is not written yet.
-export function calcDiscount(_order: Order): Discount {
-  throw new Error('calcDiscount not implemented');
+const RATE_PERCENT = 5;
+const LIMIT = 100;
+
+export function calcDiscount(order: Order): Discount {
+  // Whole cents, so half-up rounding does not depend on binary fractions.
+  const before = Math.round(subtotal(order) * 100);
+  const rate = !order.netPrice && order.units > LIMIT ? RATE_PERCENT : 0;
+  const after = Math.round((before * (100 - rate)) / 100);
+  return { rate: rate / 100, amount: (before - after) / 100, total: after / 100 };
 }
